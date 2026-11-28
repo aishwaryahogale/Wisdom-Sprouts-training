@@ -1,0 +1,289 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Ticket Booking</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="#">🎬 MovieBook</a>
+
+        <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="#movies">Movies</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="bg-primary text-white text-center py-5" id="home">
+    <div class="container">
+        <h1 class="fw-bold">Movie Ticket Booking</h1>
+        <p class="lead">Book your favourite movie tickets online!</p>
+        <a href="#movies" class="btn btn-light btn-lg">Explore Movies</a>
+    </div>
+</section>
+
+<!-- Movies Section -->
+<section class="container py-5" id="movies">
+
+    <h2 class="text-center fw-bold mb-4">Now Showing</h2>
+
+    <div class="row g-4">
+
+        <!-- Movie 1 -->
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 shadow">
+                <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=600"
+                    class="card-img-top" alt="The Adventure">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">The Adventure</h5>
+                    <p class="text-muted">Action | 2h 15m | U/A</p>
+                    <p>Enjoy an exciting adventure movie.</p>
+
+                    <h6>Select Show Time</h6>
+                    <button class="btn btn-outline-primary btn-sm mb-2"
+                        onclick="openBooking('The Adventure','10:00 AM')">10:00 AM</button>
+
+                    <button class="btn btn-outline-primary btn-sm mb-2"
+                        onclick="openBooking('The Adventure','1:30 PM')">1:30 PM</button>
+
+                    <button class="btn btn-outline-primary btn-sm mb-2"
+                        onclick="openBooking('The Adventure','7:00 PM')">7:00 PM</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Movie 2 -->
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 shadow">
+                <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=600"
+                    class="card-img-top" alt="Love Forever">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">Love Forever</h5>
+                    <p class="text-muted">Romance | 2h 05m | U</p>
+                    <p>A beautiful story of love and friendship.</p>
+
+                    <h6>Select Show Time</h6>
+                    <button class="btn btn-outline-primary btn-sm mb-2"
+                        onclick="openBooking('Love Forever','11:00 AM')">11:00 AM</button>
+
+                    <button class="btn btn-outline-primary btn-sm mb-2"
+                        onclick="openBooking('Love Forever','3:00 PM')">3:00 PM</button>
+
+                    <button class="btn btn-outline-primary btn-sm mb-2"
+                        onclick="openBooking('Love Forever','8:00 PM')">8:00 PM</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Movie 3 -->
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 shadow">
+                <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=600"
+                    class="card-img-top" alt="Mystery Night">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">Mystery Night</h5>
+                    <p class="text-muted">Thriller | 1h 55m | U/A</p>
+                    <p>Discover secrets in this thrilling movie.</p>
+
+                    <h6>Select Show Time</h6>
+                    <button class="btn btn-outline-primary btn-sm mb-2"
+                        onclick="openBooking('Mystery Night','9:30 AM')">9:30 AM</button>
+
+                    <button class="btn btn-outline-primary btn-sm mb-2"
+                        onclick="openBooking('Mystery Night','2:00 PM')">2:00 PM</button>
+
+                    <button class="btn btn-outline-primary btn-sm mb-2"
+                        onclick="openBooking('Mystery Night','6:30 PM')">6:30 PM</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- Booking Modal -->
+<div class="modal fade" id="bookingModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header bg-dark text-white">
+                <h5 class="modal-title">Book Movie Tickets</h5>
+                <button type="button" class="btn-close btn-close-white"
+                    data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+
+                <h5 class="text-center fw-bold" id="movieName"></h5>
+                <p class="text-center text-muted" id="showTime"></p>
+
+                <hr>
+
+                <h6 class="text-center">Select Your Seats</h6>
+
+                <div class="bg-secondary text-white text-center rounded py-2 mx-4 mb-4">
+                    SCREEN THIS WAY
+                </div>
+
+                <!-- Seat Selection -->
+                <div class="container text-center">
+
+                    <div class="mb-2">
+                        <button class="btn btn-outline-success btn-sm seat">A1</button>
+                        <button class="btn btn-outline-success btn-sm seat">A2</button>
+                        <button class="btn btn-danger btn-sm" disabled>A3</button>
+                        <button class="btn btn-outline-success btn-sm seat">A4</button>
+                        <button class="btn btn-outline-success btn-sm seat">A5</button>
+                    </div>
+
+                    <div class="mb-2">
+                        <button class="btn btn-outline-success btn-sm seat">B1</button>
+                        <button class="btn btn-outline-success btn-sm seat">B2</button>
+                        <button class="btn btn-outline-success btn-sm seat">B3</button>
+                        <button class="btn btn-danger btn-sm" disabled>B4</button>
+                        <button class="btn btn-outline-success btn-sm seat">B5</button>
+                    </div>
+
+                    <div class="mb-2">
+                        <button class="btn btn-outline-success btn-sm seat">C1</button>
+                        <button class="btn btn-outline-success btn-sm seat">C2</button>
+                        <button class="btn btn-outline-success btn-sm seat">C3</button>
+                        <button class="btn btn-outline-success btn-sm seat">C4</button>
+                        <button class="btn btn-outline-success btn-sm seat">C5</button>
+                    </div>
+
+                </div>
+
+                <!-- Seat Information -->
+                <div class="d-flex justify-content-center gap-3 mt-3 small">
+                    <span><span class="badge bg-success"> </span> Selected</span>
+                    <span><span class="badge bg-danger"> </span> Booked</span>
+                    <span><span class="badge bg-secondary"> </span> Available</span>
+                </div>
+
+                <hr>
+
+                <p>Selected Seats: <strong id="selectedSeats">None</strong></p>
+                <p>Price per seat: ₹150</p>
+
+                <h5>Total Amount:
+                    <span class="text-success" id="totalPrice">₹0</span>
+                </h5>
+
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button class="btn btn-success" onclick="confirmBooking()">Confirm Booking</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="bg-dark text-white text-center py-4" id="contact">
+    <h5>🎬 MovieBook</h5>
+    <p>Book your favourite movies anytime, anywhere.</p>
+    <p class="mb-0">© 2026 MovieBook. All Rights Reserved.</p>
+</footer>
+
+<!-- Bootstrap JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- JavaScript for Seat Selection -->
+<script>
+    let selectedMovie = "";
+    let selectedTime = "";
+    let selectedSeats = [];
+
+    const modal = new bootstrap.Modal(
+        document.getElementById("bookingModal")
+    );
+
+    function openBooking(movie, time) {
+
+        selectedMovie = movie;
+        selectedTime = time;
+        selectedSeats = [];
+
+        document.getElementById("movieName").innerText = movie;
+        document.getElementById("showTime").innerText = "Show Time: " + time;
+
+        document.querySelectorAll(".seat").forEach(seat => {
+            seat.classList.remove("btn-success");
+            seat.classList.add("btn-outline-success");
+        });
+
+        updateDetails();
+        modal.show();
+    }
+
+    document.querySelectorAll(".seat").forEach(seat => {
+        seat.addEventListener("click", function() {
+
+            let seatName = this.innerText;
+
+            if (selectedSeats.includes(seatName)) {
+                selectedSeats = selectedSeats.filter(item => item !== seatName);
+                this.classList.remove("btn-success");
+                this.classList.add("btn-outline-success");
+            } else {
+                selectedSeats.push(seatName);
+                this.classList.remove("btn-outline-success");
+                this.classList.add("btn-success");
+            }
+
+            updateDetails();
+        });
+    });
+
+    function updateDetails() {
+
+        document.getElementById("selectedSeats").innerText =
+            selectedSeats.length ? selectedSeats.join(", ") : "None";
+
+        document.getElementById("totalPrice").innerText =
+            "₹" + (selectedSeats.length * 150);
+    }
+
+    function confirmBooking() {
+
+        if (selectedSeats.length === 0) {
+            alert("Please select at least one seat!");
+            return;
+        }
+
+        let message =
+            "Booking Confirmed Successfully! 🎉\n\n" +
+            "Movie: " + selectedMovie + "\n" +
+            "Show Time: " + selectedTime + "\n" +
+            "Seats: " + selectedSeats.join(", ") + "\n" +
+            "Total Amount: ₹" + (selectedSeats.length * 150);
+
+        modal.hide();
+        alert(message);
+    }
+</script>
+
+</body>
+</html>

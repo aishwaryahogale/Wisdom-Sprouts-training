@@ -1,0 +1,280 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creative Pricing Plans</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #e0c3fc, #8ec5fc);
+    min-height: 100vh;
+    padding: 50px 20px;
+}
+
+
+.container {
+    text-align: center;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.container h1 {
+    font-size: 38px;
+    color: #252545;
+    margin-bottom: 12px;
+}
+
+.container .subtitle {
+    color: #555;
+    font-size: 17px;
+    margin-bottom: 45px;
+}
+
+
+.pricing-box {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.card {
+    width: 300px;
+    padding: 35px 25px;
+    border-radius: 18px;
+    text-align: center;
+    background: white;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    transition: 0.4s;
+    border: 2px solid transparent;
+}
+
+.card:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+}
+
+.basic {
+    border-color: #3498db;
+}
+
+.basic h2 {
+    color: #3498db;
+}
+
+
+.pro {
+    border-color: #9b59b6;
+    transform: scale(1.05);
+}
+
+.pro h2 {
+    color: #9b59b6;
+}
+
+.pro:hover {
+    transform: scale(1.08) translateY(-10px);
+}
+
+
+.premium {
+    border-color: #f39c12;
+}
+
+.premium h2 {
+    color: #f39c12;
+}
+
+
+.price {
+    font-size: 38px;
+    font-weight: bold;
+    margin: 25px 0 10px;
+    color: #222;
+}
+
+.price span {
+    font-size: 15px;
+    color: #777;
+}
+
+
+.description {
+    color: #666;
+    margin-bottom: 25px;
+}
+
+
+.features {
+    list-style: none;
+    margin-bottom: 30px;
+}
+
+.features li {
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+    color: #444;
+}
+
+.btn {
+    display: inline-block;
+    width: 100%;
+    padding: 14px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.basic .btn {
+    background: #3498db;
+}
+
+.basic .btn:hover {
+    background: #217dbb;
+}
+
+.pro .btn {
+    background: #9b59b6;
+}
+
+.pro .btn:hover {
+    background: #7d3c98;
+}
+
+.premium .btn {
+    background: #f39c12;
+}
+
+.premium .btn:hover {
+    background: #d68910;
+}
+
+
+.popular {
+    background: #9b59b6;
+    color: white;
+    padding: 7px 18px;
+    border-radius: 20px;
+    font-size: 12px;
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+/* Responsive */
+@media(max-width: 950px) {
+    .pricing-box {
+        gap: 30px;
+    }
+
+    .pro {
+        transform: none;
+    }
+}
+
+@media(max-width: 600px) {
+    .container h1 {
+        font-size: 30px;
+    }
+
+    .card {
+        width: 100%;
+        max-width: 350px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Choose Your Pricing Plan</h1>
+    <p class="subtitle">
+        Select the perfect plan for your needs and grow your business.
+    </p>
+
+    <div class="pricing-box">
+
+        <!-- Basic Plan -->
+        <div class="card basic">
+
+            <h2>Basic</h2>
+
+            <div class="price">₹499<span>/month</span></div>
+
+            <p class="description">Perfect for beginners</p>
+
+            <ul class="features">
+                <li>✔ 5 Projects</li>
+                <li>✔ 10 GB Storage</li>
+                <li>✔ Basic Support</li>
+                <li>✔ Email Support</li>
+                <li>✖ Advanced Features</li>
+            </ul>
+
+            <a href="#" class="btn">Get Started</a>
+
+        </div>
+
+        <!-- Pro Plan -->
+        <div class="card pro">
+
+            <div class="popular">MOST POPULAR</div>
+
+            <h2>Pro</h2>
+
+            <div class="price">₹999<span>/month</span></div>
+
+            <p class="description">Best for professionals</p>
+
+            <ul class="features">
+                <li>✔ 20 Projects</li>
+                <li>✔ 50 GB Storage</li>
+                <li>✔ Priority Support</li>
+                <li>✔ Email & Chat Support</li>
+                <li>✔ Advanced Features</li>
+            </ul>
+
+            <a href="#" class="btn">Get Started</a>
+
+        </div>
+
+        <!-- Premium Plan -->
+        <div class="card premium">
+
+            <h2>Premium</h2>
+
+            <div class="price">₹1999<span>/month</span></div>
+
+            <p class="description">Perfect for businesses</p>
+
+            <ul class="features">
+                <li>✔ Unlimited Projects</li>
+                <li>✔ 200 GB Storage</li>
+                <li>✔ 24/7 Premium Support</li>
+                <li>✔ Dedicated Assistance</li>
+                <li>✔ All Advanced Features</li>
+            </ul>
+
+            <a href="#" class="btn">Get Started</a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

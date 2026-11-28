@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hospital Appointment Booking</title>
+</head>
+
+<body>
+
+<center>
+
+    <h1>🏥 HOSPITAL APPOINTMENT BOOKING</h1>
+    <h2>Welcome to City Care Hospital</h2>
+
+    <p>
+        Book your appointment online and get the best medical care
+        from our experienced doctors.
+    </p>
+
+    <hr width="70%">
+
+    <form>
+
+        <fieldset style="width: 450px;">
+
+            <legend><h2>Patient Appointment Form</h2></legend>
+
+            <!-- Patient Details -->
+
+            <h3>1. Patient Details</h3>
+
+            <label><b>Patient Full Name:</b></label>
+            <br><br>
+
+            <input type="text" name="patient_name"
+                   placeholder="Enter patient name" required>
+
+            <br><br>
+
+            <label><b>Age:</b></label>
+            <br><br>
+
+            <input type="number" name="age"
+                   placeholder="Enter your age"
+                   min="1" max="120" required>
+
+            <br><br>
+
+            <label><b>Gender:</b></label>
+            <br><br>
+
+            <input type="radio" name="gender" value="Male" required>
+            Male
+
+            <input type="radio" name="gender" value="Female">
+            Female
+
+            <input type="radio" name="gender" value="Other">
+            Other
+
+            <br><br>
+
+            <label><b>Email Address:</b></label>
+            <br><br>
+
+            <input type="email" name="email"
+                   placeholder="Enter your email" required>
+
+            <br><br>
+
+            <label><b>Mobile Number:</b></label>
+            <br><br>
+
+            <input type="tel" name="phone"
+                   placeholder="Enter 10 digit mobile number"
+                   pattern="[0-9]{10}" required>
+
+            <br><br>
+
+            <label><b>Address:</b></label>
+            <br><br>
+
+            <textarea name="address" rows="3" cols="35"
+                      placeholder="Enter your address"></textarea>
+
+            <br><br>
+
+            <hr>
+
+            <!-- Department Selection -->
+
+            <h3>2. Department Selection</h3>
+
+            <label><b>Select Department:</b></label>
+            <br><br>
+
+            <select name="department" required>
+                <option value="">-- Select Department --</option>
+                <option>Cardiology</option>
+                <option>Neurology</option>
+                <option>Orthopedics</option>
+                <option>Dermatology</option>
+                <option>Pediatrics</option>
+                <option>General Medicine</option>
+                <option>Gynecology</option>
+                <option>ENT</option>
+            </select>
+
+            <br><br>
+
+            <!-- Doctor Selection -->
+
+            <h3>3. Doctor Selection</h3>
+
+            <label><b>Select Doctor:</b></label>
+            <br><br>
+
+            <select name="doctor" required>
+                <option value="">-- Select Doctor --</option>
+                <option>Dr. Rahul Sharma - Cardiologist</option>
+                <option>Dr. Priya Patil - Neurologist</option>
+                <option>Dr. Amit Verma - Orthopedic</option>
+                <option>Dr. Sneha Joshi - Dermatologist</option>
+                <option>Dr. Neha Singh - General Physician</option>
+            </select>
+
+            <br><br>
+
+            <hr>
+
+            <!-- Appointment Date -->
+
+            <h3>4. Appointment Details</h3>
+
+            <label><b>Appointment Date:</b></label>
+            <br><br>
+
+            <input type="date" name="appointment_date" required>
+
+            <br><br>
+
+            <label><b>Appointment Time:</b></label>
+            <br><br>
+
+            <input type="time" name="appointment_time" required>
+
+            <br><br>
+
+            <hr>
+
+            <!-- Symptoms -->
+
+            <h3>5. Symptoms</h3>
+
+            <label><b>Describe Your Symptoms:</b></label>
+            <br><br>
+
+            <textarea name="symptoms"
+                      rows="5"
+                      cols="40"
+                      placeholder="Describe your symptoms..."
+                      required></textarea>
+
+            <br><br>
+
+            <!-- Medical History -->
+
+            <h3>6. Medical History</h3>
+
+            <label><b>Do you have any previous medical history?</b></label>
+            <br><br>
+
+            <input type="radio" name="medical_history"
+                   value="Yes" required> Yes
+
+            <input type="radio" name="medical_history"
+                   value="No"> No
+
+            <br><br>
+
+            <label><b>Previous Medical Details:</b></label>
+            <br><br>
+
+            <textarea name="medical_details"
+                      rows="5"
+                      cols="40"
+                      placeholder="Enter previous medical conditions, allergies, medicines, etc."></textarea>
+
+            <br><br>
+
+            <label><b>Upload Medical Reports:</b></label>
+            <br><br>
+
+            <input type="file" name="medical_reports"
+                   accept=".jpg,.jpeg,.png,.pdf">
+
+            <br><br>
+
+            <hr>
+
+            <!-- Submit and Reset -->
+
+            <input type="submit" value="Book Appointment">
+
+            <input type="reset" value="Reset Form">
+
+        </fieldset>
+
+    </form>
+
+    <br>
+
+    <hr width="70%">
+
+    <h2>Thank You for Choosing City Care Hospital!</h2>
+
+    <p>Email: citycarehospital@gmail.com</p>
+
+    <p>Contact: +91 9876543210</p>
+
+    <p>Address: Pune, Maharashtra, India</p>
+
+    <p>© 2026 City Care Hospital. All Rights Reserved.</p>
+
+</center>
+
+</body>
+</html>

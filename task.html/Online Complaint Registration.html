@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Complaint Registration</title>
+</head>
+
+<body>
+
+<center>
+
+    <h1>ONLINE COMPLAINT REGISTRATION FORM</h1>
+    <h3>Register Your Complaint</h3>
+
+    <p>
+        Please fill out the form below to submit your complaint.
+        We will try to resolve your issue as soon as possible.
+    </p>
+
+    <hr width="70%">
+
+    <form>
+
+        <fieldset style="width: 450px;">
+
+            <legend><h2>Complaint Details</h2></legend>
+
+            <!-- Complaint Category -->
+
+            <label><b>Complaint Category:</b></label>
+            <br><br>
+
+            <select name="category" required>
+                <option value="">-- Select Category --</option>
+                <option>Technical Issue</option>
+                <option>Payment Issue</option>
+                <option>Service Complaint</option>
+                <option>Product Complaint</option>
+                <option>Delivery Issue</option>
+                <option>Other</option>
+            </select>
+
+            <br><br>
+            <hr>
+
+            <!-- Priority -->
+
+            <label><b>Complaint Priority:</b></label>
+            <br><br>
+
+            <input type="radio" name="priority" value="Low" required>
+            Low
+
+            <input type="radio" name="priority" value="Medium">
+            Medium
+
+            <input type="radio" name="priority" value="High">
+            High
+
+            <br><br>
+            <hr>
+
+            <!-- Description -->
+
+            <label><b>Complaint Description:</b></label>
+            <br><br>
+
+            <textarea name="description"
+                      rows="5"
+                      cols="40"
+                      placeholder="Describe your complaint here..."
+                      required></textarea>
+
+            <br><br>
+<hr>
+            <!-- Attachment -->
+
+            <label><b>Upload Attachment:</b></label>
+            <br><br>
+
+            <input type="file" name="attachment"
+                   accept=".jpg,.jpeg,.png,.pdf">
+
+            <br><br>
+            <hr>
+
+            <!-- Contact Details -->
+
+            <h3>Contact Information</h3>
+
+            <label><b>Full Name:</b></label>
+            <br><br>
+
+            <input type="text" name="name"
+                   placeholder="Enter your full name"
+                   required>
+
+            <br><br>
+
+            <label><b>Email Address:</b></label>
+            <br><br>
+
+            <input type="email" name="email"
+                   placeholder="Enter your email"
+                   required>
+
+            <br><br>
+
+            <label><b>Phone Number:</b></label>
+            <br><br>
+
+            <input type="tel" name="phone"
+                   placeholder="Enter 10 digit mobile number"
+                   pattern="[0-9]{10}"
+                   required>
+
+            <br><br>
+            <hr>
+
+            <!-- Resolution Date -->
+
+            <label><b>Preferred Resolution Date:</b></label>
+            <br><br>
+
+            <input type="date" name="resolution_date" required>
+
+            <br><br>
+            <hr>
+
+            <!-- Buttons -->
+
+            <input type="submit" value="Submit Complaint">
+
+            <input type="reset" value="Reset Form">
+
+        </fieldset>
+
+    </form>
+
+    <br>
+
+    <hr width="70%">
+
+    <h3>Thank You!</h3>
+
+    <p>Your complaint is important to us.</p>
+
+    <p>Email: support@complaintportal.com</p>
+
+    <p>Contact: +91 9876543210</p>
+
+    <p>© 2026 Online Complaint Portal. All Rights Reserved.</p>
+
+</center>
+
+</body>
+</html>

@@ -1,0 +1,797 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TravelGo - Travel Booking</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+</head>
+
+<body class="bg-light">
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+    <div class="container">
+
+        <a class="navbar-brand fw-bold fs-3" href="#">
+            <i class="bi bi-airplane-fill"></i> TravelGo
+        </a>
+
+        <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarMenu">
+
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="#home">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#destinations">Destinations</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#booking">Booking</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#about">About</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#faq">FAQ</a>
+                </li>
+
+            </ul>
+
+            <a href="#booking" class="btn btn-warning ms-lg-3 fw-bold">
+                Book Now
+            </a>
+
+        </div>
+    </div>
+</nav>
+
+
+<!-- HERO CAROUSEL -->
+<div id="travelCarousel" class="carousel slide" data-bs-ride="carousel">
+
+    <div class="carousel-indicators">
+
+        <button type="button" data-bs-target="#travelCarousel"
+            data-bs-slide-to="0" class="active"></button>
+
+        <button type="button" data-bs-target="#travelCarousel"
+            data-bs-slide-to="1"></button>
+
+        <button type="button" data-bs-target="#travelCarousel"
+            data-bs-slide-to="2"></button>
+
+    </div>
+
+    <div class="carousel-inner">
+
+        <div class="carousel-item active">
+
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600"
+                class="d-block w-100" alt="Beach destination"
+                height="550">
+
+            <div class="carousel-caption">
+                <h1 class="fw-bold display-4">Explore The Beautiful World</h1>
+                <p class="fs-5">Discover amazing destinations with TravelGo.</p>
+                <a href="#destinations" class="btn btn-warning btn-lg">
+                    Explore Now
+                </a>
+            </div>
+
+        </div>
+
+        <div class="carousel-item">
+
+            <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1600"
+                class="d-block w-100" alt="Mountain destination"
+                height="550">
+
+            <div class="carousel-caption">
+                <h1 class="fw-bold display-4">Adventure Is Calling</h1>
+                <p class="fs-5">Enjoy beautiful mountains and nature.</p>
+                <a href="#destinations" class="btn btn-warning btn-lg">
+                    Discover More
+                </a>
+            </div>
+
+        </div>
+
+        <div class="carousel-item">
+
+            <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=1600"
+                class="d-block w-100" alt="Paris destination"
+                height="550">
+
+            <div class="carousel-caption">
+                <h1 class="fw-bold display-4">Make Your Dream Trip</h1>
+                <p class="fs-5">Travel anywhere and create memories.</p>
+                <a href="#booking" class="btn btn-warning btn-lg">
+                    Book Your Trip
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+    <button class="carousel-control-prev" type="button"
+        data-bs-target="#travelCarousel" data-bs-slide="prev">
+
+        <span class="carousel-control-prev-icon"></span>
+
+    </button>
+
+    <button class="carousel-control-next" type="button"
+        data-bs-target="#travelCarousel" data-bs-slide="next">
+
+        <span class="carousel-control-next-icon"></span>
+
+    </button>
+
+</div>
+
+
+<!-- BOOKING FORM -->
+<section id="booking" class="container my-5">
+
+    <div class="card shadow-lg border-0">
+
+        <div class="card-body p-4">
+
+            <h2 class="text-center text-primary fw-bold mb-4">
+                <i class="bi bi-calendar-check"></i>
+                Book Your Journey
+            </h2>
+
+            <form>
+
+                <div class="row g-3">
+
+                    <div class="col-lg-3 col-md-6">
+                        <label class="form-label fw-bold">Destination</label>
+
+                        <select class="form-select" required>
+                            <option value="">Select Destination</option>
+                            <option>Goa</option>
+                            <option>Manali</option>
+                            <option>Kerala</option>
+                            <option>Dubai</option>
+                            <option>Paris</option>
+                        </select>
+                    </div>
+
+                    <div class="col-lg-2 col-md-6">
+                        <label class="form-label fw-bold">Check In</label>
+                        <input type="date" class="form-control" required>
+                    </div>
+
+                    <div class="col-lg-2 col-md-6">
+                        <label class="form-label fw-bold">Check Out</label>
+                        <input type="date" class="form-control" required>
+                    </div>
+
+                    <div class="col-lg-2 col-md-6">
+                        <label class="form-label fw-bold">Guests</label>
+
+                        <select class="form-select">
+                            <option>1 Guest</option>
+                            <option>2 Guests</option>
+                            <option>3 Guests</option>
+                            <option>4 Guests</option>
+                            <option>5 Guests</option>
+                        </select>
+                    </div>
+
+                    <div class="col-lg-3 col-md-12 d-flex align-items-end">
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="bi bi-search"></i> Search Trips
+                        </button>
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</section>
+
+
+<!-- DESTINATIONS -->
+<section id="destinations" class="container my-5">
+
+    <div class="text-center mb-5">
+
+        <h2 class="fw-bold text-primary">Popular Destinations</h2>
+
+        <p class="text-secondary">
+            Explore the world's most beautiful travel destinations.
+        </p>
+
+    </div>
+
+    <div class="row g-4">
+
+        <!-- GOA -->
+        <div class="col-lg-4 col-md-6">
+
+            <div class="card shadow h-100 border-0">
+
+                <img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=800"
+                    class="card-img-top" alt="Goa beach" height="230">
+
+                <div class="card-body">
+
+                    <h4 class="card-title fw-bold">Goa, India</h4>
+
+                    <p class="text-warning">★★★★★</p>
+
+                    <p class="card-text text-secondary">
+                        Enjoy beautiful beaches, nightlife and amazing views.
+                    </p>
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <h5 class="text-primary fw-bold">₹8,999</h5>
+
+                        <a href="#booking" class="btn btn-primary">
+                            Book Now
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- MANALI -->
+        <div class="col-lg-4 col-md-6">
+
+            <div class="card shadow h-100 border-0">
+
+                <img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=800"
+                    class="card-img-top" alt="Manali" height="230">
+
+                <div class="card-body">
+
+                    <h4 class="card-title fw-bold">Manali, India</h4>
+
+                    <p class="text-warning">★★★★★</p>
+
+                    <p class="card-text text-secondary">
+                        Discover snow-covered mountains and natural beauty.
+                    </p>
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <h5 class="text-primary fw-bold">₹12,499</h5>
+
+                        <a href="#booking" class="btn btn-primary">
+                            Book Now
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- KERALA -->
+        <div class="col-lg-4 col-md-6">
+
+            <div class="card shadow h-100 border-0">
+
+                <img src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=800"
+                    class="card-img-top" alt="Kerala" height="230">
+
+                <div class="card-body">
+
+                    <h4 class="card-title fw-bold">Kerala, India</h4>
+
+                    <p class="text-warning">★★★★★</p>
+
+                    <p class="card-text text-secondary">
+                        Experience peaceful backwaters and greenery.
+                    </p>
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <h5 class="text-primary fw-bold">₹10,999</h5>
+
+                        <a href="#booking" class="btn btn-primary">
+                            Book Now
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- BALI -->
+        <div class="col-lg-4 col-md-6">
+
+            <div class="card shadow h-100 border-0">
+
+                <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=800"
+                    class="card-img-top" alt="Bali" height="230">
+
+                <div class="card-body">
+
+                    <h4 class="card-title fw-bold">Bali, Indonesia</h4>
+
+                    <p class="text-warning">★★★★★</p>
+
+                    <p class="card-text text-secondary">
+                        Enjoy tropical beaches and island adventures.
+                    </p>
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <h5 class="text-primary fw-bold">₹24,999</h5>
+
+                        <a href="#booking" class="btn btn-primary">
+                            Book Now
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- DUBAI -->
+        <div class="col-lg-4 col-md-6">
+
+            <div class="card shadow h-100 border-0">
+
+                <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=800"
+                    class="card-img-top" alt="Dubai" height="230">
+
+                <div class="card-body">
+
+                    <h4 class="card-title fw-bold">Dubai, UAE</h4>
+
+                    <p class="text-warning">★★★★★</p>
+
+                    <p class="card-text text-secondary">
+                        Explore luxury shopping and desert adventures.
+                    </p>
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <h5 class="text-primary fw-bold">₹29,999</h5>
+
+                        <a href="#booking" class="btn btn-primary">
+                            Book Now
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- PARIS -->
+        <div class="col-lg-4 col-md-6">
+
+            <div class="card shadow h-100 border-0">
+
+                <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=800"
+                    class="card-img-top" alt="Paris" height="230">
+
+                <div class="card-body">
+
+                    <h4 class="card-title fw-bold">Paris, France</h4>
+
+                    <p class="text-warning">★★★★★</p>
+
+                    <p class="card-text text-secondary">
+                        Discover iconic landmarks and romantic city views.
+                    </p>
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <h5 class="text-primary fw-bold">₹49,999</h5>
+
+                        <a href="#booking" class="btn btn-primary">
+                            Book Now
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- WHY CHOOSE US -->
+<section id="about" class="bg-info-subtle py-5">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <h2 class="fw-bold text-primary">Why Choose TravelGo?</h2>
+
+            <p class="text-secondary">
+                We make your journey comfortable and memorable.
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-lg-3 col-md-6">
+                <div class="card border-0 shadow text-center p-4 h-100">
+
+                    <i class="bi bi-currency-rupee display-4 text-primary"></i>
+
+                    <h5 class="fw-bold mt-3">Best Prices</h5>
+
+                    <p class="text-secondary mb-0">
+                        Affordable packages for every budget.
+                    </p>
+
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="card border-0 shadow text-center p-4 h-100">
+
+                    <i class="bi bi-shield-check display-4 text-primary"></i>
+
+                    <h5 class="fw-bold mt-3">Safe Travel</h5>
+
+                    <p class="text-secondary mb-0">
+                        Travel safely with reliable services.
+                    </p>
+
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="card border-0 shadow text-center p-4 h-100">
+
+                    <i class="bi bi-headset display-4 text-primary"></i>
+
+                    <h5 class="fw-bold mt-3">24/7 Support</h5>
+
+                    <p class="text-secondary mb-0">
+                        Get assistance whenever you need it.
+                    </p>
+
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="card border-0 shadow text-center p-4 h-100">
+
+                    <i class="bi bi-globe display-4 text-primary"></i>
+
+                    <h5 class="fw-bold mt-3">Top Destinations</h5>
+
+                    <p class="text-secondary mb-0">
+                        Explore beautiful places worldwide.
+                    </p>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+
+<!-- FAQ ACCORDION -->
+<section id="faq" class="container my-5">
+
+    <div class="text-center mb-5">
+
+        <h2 class="fw-bold text-primary">Frequently Asked Questions</h2>
+
+        <p class="text-secondary">
+            Find answers to your travel booking questions.
+        </p>
+
+    </div>
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-9">
+
+            <div class="accordion" id="travelFAQ">
+
+                <div class="accordion-item">
+
+                    <h2 class="accordion-header">
+
+                        <button class="accordion-button" type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#faqOne">
+
+                            How can I book a travel package?
+
+                        </button>
+
+                    </h2>
+
+                    <div id="faqOne" class="accordion-collapse collapse show"
+                        data-bs-parent="#travelFAQ">
+
+                        <div class="accordion-body">
+                            Select your destination, travel dates and guests
+                            in the booking form, then submit your details.
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="accordion-item">
+
+                    <h2 class="accordion-header">
+
+                        <button class="accordion-button collapsed" type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#faqTwo">
+
+                            Can I cancel my booking?
+
+                        </button>
+
+                    </h2>
+
+                    <div id="faqTwo" class="accordion-collapse collapse"
+                        data-bs-parent="#travelFAQ">
+
+                        <div class="accordion-body">
+                            Cancellation depends on the travel package and
+                            its cancellation policy.
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="accordion-item">
+
+                    <h2 class="accordion-header">
+
+                        <button class="accordion-button collapsed" type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#faqThree">
+
+                            Are hotels included in the package?
+
+                        </button>
+
+                    </h2>
+
+                    <div id="faqThree" class="accordion-collapse collapse"
+                        data-bs-parent="#travelFAQ">
+
+                        <div class="accordion-body">
+                            Hotel availability and inclusion depend on the
+                            selected travel package.
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="accordion-item">
+
+                    <h2 class="accordion-header">
+
+                        <button class="accordion-button collapsed" type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#faqFour">
+
+                            Can I book for multiple guests?
+
+                        </button>
+
+                    </h2>
+
+                    <div id="faqFour" class="accordion-collapse collapse"
+                        data-bs-parent="#travelFAQ">
+
+                        <div class="accordion-body">
+                            Yes. Select the required number of guests
+                            in the booking form.
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="accordion-item">
+
+                    <h2 class="accordion-header">
+
+                        <button class="accordion-button collapsed" type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#faqFive">
+
+                            How can I contact TravelGo?
+
+                        </button>
+
+                    </h2>
+
+                    <div id="faqFive" class="accordion-collapse collapse"
+                        data-bs-parent="#travelFAQ">
+
+                        <div class="accordion-body">
+                            You can contact our support team using the
+                            email address or phone number in the footer.
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer class="bg-dark text-white pt-5 pb-3">
+
+    <div class="container">
+
+        <div class="row g-4">
+
+            <div class="col-lg-4 col-md-6">
+
+                <h3 class="text-info fw-bold">
+                    <i class="bi bi-airplane-fill"></i> TravelGo
+                </h3>
+
+                <p class="text-secondary">
+                    Discover beautiful destinations and create
+                    unforgettable memories with TravelGo.
+                </p>
+
+                <div class="fs-4">
+
+                    <a href="#" class="text-white me-3">
+                        <i class="bi bi-facebook"></i>
+                    </a>
+
+                    <a href="#" class="text-white me-3">
+                        <i class="bi bi-instagram"></i>
+                    </a>
+
+                    <a href="#" class="text-white me-3">
+                        <i class="bi bi-twitter-x"></i>
+                    </a>
+
+                    <a href="#" class="text-white">
+                        <i class="bi bi-youtube"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-lg-2 col-md-6">
+
+                <h5 class="fw-bold">Quick Links</h5>
+
+                <a href="#home" class="d-block text-secondary text-decoration-none mb-2">Home</a>
+
+                <a href="#destinations" class="d-block text-secondary text-decoration-none mb-2">Destinations</a>
+
+                <a href="#booking" class="d-block text-secondary text-decoration-none mb-2">Booking</a>
+
+                <a href="#about" class="d-block text-secondary text-decoration-none mb-2">About Us</a>
+
+                <a href="#faq" class="d-block text-secondary text-decoration-none mb-2">FAQ</a>
+
+            </div>
+
+
+            <div class="col-lg-3 col-md-6">
+
+                <h5 class="fw-bold">Popular Destinations</h5>
+
+                <p class="text-secondary mb-2">Goa, India</p>
+                <p class="text-secondary mb-2">Manali, India</p>
+                <p class="text-secondary mb-2">Kerala, India</p>
+                <p class="text-secondary mb-2">Dubai, UAE</p>
+                <p class="text-secondary mb-2">Paris, France</p>
+
+            </div>
+
+
+            <div class="col-lg-3 col-md-6">
+
+                <h5 class="fw-bold">Contact Us</h5>
+
+                <p class="text-secondary">
+                    <i class="bi bi-geo-alt text-info"></i>
+                    Pune, Maharashtra, India
+                </p>
+
+                <p class="text-secondary">
+                    <i class="bi bi-envelope text-info"></i>
+                    travelgo@example.com
+                </p>
+
+                <p class="text-secondary">
+                    <i class="bi bi-telephone text-info"></i>
+                    +91 98765 43210
+                </p>
+
+            </div>
+
+        </div>
+
+        <hr class="border-secondary">
+
+        <div class="text-center text-secondary">
+
+            <p class="mb-0">
+                © 2026 TravelGo. All Rights Reserved.
+            </p>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- Bootstrap JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

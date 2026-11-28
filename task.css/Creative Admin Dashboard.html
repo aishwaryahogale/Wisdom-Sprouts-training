@@ -1,0 +1,476 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creative Admin Dashboard</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f6fb;
+    color: #333;
+}
+
+/* Main Layout */
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 250px;
+    background: #20243a;
+    color: white;
+    padding: 25px 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #6c8cff;
+    margin-bottom: 40px;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar ul li {
+    margin-bottom: 12px;
+}
+
+.sidebar ul li a {
+    display: block;
+    color: #cbd0e0;
+    padding: 13px;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.sidebar ul li a:hover,
+.sidebar ul li.active a {
+    background: #4655a5;
+    color: white;
+    transform: translateX(5px);
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    padding: 25px 30px;
+    min-width: 0;
+}
+
+/* Navigation */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    padding: 18px 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+    margin-bottom: 30px;
+}
+
+.navbar h2 {
+    color: #20243a;
+}
+
+.admin-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.admin-info img {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Welcome Section */
+.welcome {
+    margin-bottom: 25px;
+}
+
+.welcome h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+    color: #20243a;
+}
+
+.welcome p {
+    color: #888;
+}
+
+/* Statistics Cards */
+.stats-container {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    flex: 1 1 180px;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+.stat-card .icon {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.stat-card h3 {
+    color: #888;
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.stat-card h2 {
+    font-size: 28px;
+    color: #20243a;
+}
+
+.stat-card span {
+    color: #20b486;
+    font-size: 13px;
+}
+
+/* Different Card Colors */
+.blue {
+    border-left: 5px solid #4285f4;
+}
+
+.green {
+    border-left: 5px solid #20b486;
+}
+
+.orange {
+    border-left: 5px solid #ff9f43;
+}
+
+.purple {
+    border-left: 5px solid #8e44ad;
+}
+
+/* Recent Activity */
+.activity-section {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.activity-section h2 {
+    margin-bottom: 25px;
+    color: #20243a;
+}
+
+.activity {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 0;
+    border-bottom: 1px solid #eee;
+    gap: 15px;
+    transition: 0.3s;
+}
+
+.activity:hover {
+    background: #f8f9ff;
+    padding-left: 10px;
+}
+
+.activity:last-child {
+    border-bottom: none;
+}
+
+.activity-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.activity-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    background: #edf1ff;
+    font-size: 20px;
+}
+
+.activity-left h4 {
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.activity-left p {
+    font-size: 13px;
+    color: #999;
+}
+
+.time {
+    color: #999;
+    font-size: 13px;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    color: #999;
+    padding: 25px 0 5px;
+    font-size: 13px;
+}
+
+/* Responsive Layout */
+@media(max-width: 900px) {
+    .sidebar {
+        width: 200px;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+}
+
+@media(max-width: 650px) {
+    .dashboard {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 18px;
+    }
+
+    .logo {
+        margin-bottom: 18px;
+    }
+
+    .sidebar ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .sidebar ul li {
+        margin: 0;
+    }
+
+    .sidebar ul li a {
+        padding: 10px;
+        font-size: 13px;
+    }
+
+    .navbar {
+        padding: 15px;
+        gap: 10px;
+    }
+
+    .navbar h2 {
+        font-size: 18px;
+    }
+
+    .admin-info span {
+        display: none;
+    }
+
+    .main-content {
+        padding: 15px;
+    }
+
+    .welcome h1 {
+        font-size: 23px;
+    }
+
+    .activity {
+        align-items: flex-start;
+    }
+
+    .time {
+        font-size: 11px;
+    }
+}
+
+@media(max-width: 400px) {
+    .stats-container {
+        flex-direction: column;
+    }
+
+    .stat-card {
+        width: 100%;
+    }
+
+    .activity-left {
+        gap: 8px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">AdminPro</div>
+
+        <ul>
+            <li class="active"><a href="#">🏠 Dashboard</a></li>
+            <li><a href="#">👥 Users</a></li>
+            <li><a href="#">📦 Products</a></li>
+            <li><a href="#">🛒 Orders</a></li>
+            <li><a href="#">📊 Analytics</a></li>
+            <li><a href="#">💬 Messages</a></li>
+            <li><a href="#">⚙ Settings</a></li>
+            <li><a href="#">🚪 Logout</a></li>
+        </ul>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Navigation Bar -->
+        <nav class="navbar">
+
+            <h2>Dashboard</h2>
+
+            <div class="admin-info">
+                <span>Welcome, Admin</span>
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100"
+                alt="Admin Profile">
+            </div>
+
+        </nav>
+
+        <!-- Welcome -->
+        <section class="welcome">
+            <h1>Welcome Back, Admin! 👋</h1>
+            <p>Here's what's happening with your business today.</p>
+        </section>
+
+        <!-- Statistics Cards -->
+        <section class="stats-container">
+
+            <div class="stat-card blue">
+                <div class="icon">👥</div>
+                <h3>Total Users</h3>
+                <h2>12,450</h2>
+                <span>↑ 12% this month</span>
+            </div>
+
+            <div class="stat-card green">
+                <div class="icon">💰</div>
+                <h3>Total Revenue</h3>
+                <h2>₹85,600</h2>
+                <span>↑ 8.5% this month</span>
+            </div>
+
+            <div class="stat-card orange">
+                <div class="icon">📦</div>
+                <h3>Total Orders</h3>
+                <h2>1,250</h2>
+                <span>↑ 15% this month</span>
+            </div>
+
+            <div class="stat-card purple">
+                <div class="icon">⭐</div>
+                <h3>Reviews</h3>
+                <h2>4,850</h2>
+                <span>↑ 5% this month</span>
+            </div>
+
+        </section>
+
+        <!-- Recent Activity -->
+        <section class="activity-section">
+
+            <h2>Recent Activity</h2>
+
+            <div class="activity">
+                <div class="activity-left">
+                    <div class="activity-icon">👤</div>
+                    <div>
+                        <h4>New User Registered</h4>
+                        <p>John Smith created a new account.</p>
+                    </div>
+                </div>
+                <span class="time">10 min ago</span>
+            </div>
+
+            <div class="activity">
+                <div class="activity-left">
+                    <div class="activity-icon">🛒</div>
+                    <div>
+                        <h4>New Order Received</h4>
+                        <p>Order #1025 has been placed.</p>
+                    </div>
+                </div>
+                <span class="time">30 min ago</span>
+            </div>
+
+            <div class="activity">
+                <div class="activity-left">
+                    <div class="activity-icon">💳</div>
+                    <div>
+                        <h4>Payment Completed</h4>
+                        <p>Payment of ₹2,500 received.</p>
+                    </div>
+                </div>
+                <span class="time">1 hour ago</span>
+            </div>
+
+            <div class="activity">
+                <div class="activity-left">
+                    <div class="activity-icon">⭐</div>
+                    <div>
+                        <h4>New Review Added</h4>
+                        <p>A customer gave a 5-star rating.</p>
+                    </div>
+                </div>
+                <span class="time">2 hours ago</span>
+            </div>
+
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            © 2026 AdminPro Dashboard. All Rights Reserved.
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>College Fest Registration</title>
+</head>
+
+<body>
+
+    <center>
+        <h1>COLLEGE FEST REGISTRATION FORM</h1>
+        <h3>Welcome to Our College Fest 2026!</h3>
+        <p>Register now and participate in exciting events.</p>
+
+        <hr width="60%">
+
+        <form>
+
+            <h2>Student Registration</h2>
+
+            <label>Full Name:</label><br>
+            <input type="text" name="name"
+                   placeholder="Enter your full name" required>
+            <br><br>
+
+            <label>Email Address:</label><br>
+            <input type="email" name="email"
+                   placeholder="Enter your email" required>
+            <br><br>
+
+            <label>Phone Number:</label><br>
+            <input type="tel" name="phone"
+                   placeholder="Enter your phone number"
+                   pattern="[0-9]{10}" required>
+            <br><br>
+
+            <label>Gender:</label><br>
+            <input type="radio" name="gender" value="Male" required>
+            Male
+
+            <input type="radio" name="gender" value="Female">
+            Female
+
+            <input type="radio" name="gender" value="Other">
+            Other
+            <br><br>
+
+            <label>Select Your Course:</label><br>
+            <select name="course" required>
+                <option value="">-- Select Course --</option>
+                <option>B.Tech</option>
+                <option>B.E.</option>
+                <option>BCA</option>
+                <option>BBA</option>
+                <option>B.Sc</option>
+                <option>MCA</option>
+                <option>MBA</option>
+            </select>
+            <br><br>
+
+            <label>Select Your Event:</label><br>
+
+            <input type="checkbox" name="event" value="Dance">
+            Dance
+
+            <input type="checkbox" name="event" value="Singing">
+            Singing
+
+            <input type="checkbox" name="event" value="Coding">
+            Coding
+
+            <input type="checkbox" name="event" value="Sports">
+            Sports
+
+            <input type="checkbox" name="event" value="Photography">
+            Photography
+            <br><br>
+
+            <label>Registration Date:</label><br>
+            <input type="date" name="date" required>
+            <br><br>
+
+            <input type="submit" value="Submit Registration">
+            <input type="reset" value="Reset">
+
+        </form>
+
+        <hr width="60%">
+
+        <h3>Thank You for Registering!</h3>
+        <p>We Welcome You to Our College Fest 2026.</p>
+
+    </center>
+
+</body>
+</html>

@@ -1,0 +1,543 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MovieFlix - Movie Streaming</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #101010;
+    color: white;
+}
+
+/* Navigation Bar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 6%;
+    background: #181818;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #e50914;
+}
+
+.navbar ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.navbar ul a {
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.navbar ul a:hover {
+    color: #e50914;
+}
+
+.search {
+    padding: 9px 14px;
+    border: 1px solid #555;
+    background: #252525;
+    color: white;
+    border-radius: 5px;
+}
+
+/* Featured Hero Banner */
+.hero {
+    height: 500px;
+    background:
+    linear-gradient(to right, rgba(0,0,0,0.95), rgba(0,0,0,0.1)),
+    url("https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1600")
+    center/cover;
+    display: flex;
+    align-items: center;
+    padding: 0 8%;
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+.hero-content .tag {
+    color: #e50914;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.hero-content h1 {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.hero-content p {
+    color: #ddd;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.hero-buttons a {
+    padding: 13px 25px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.play-btn {
+    background: #e50914;
+    color: white;
+}
+
+.info-btn {
+    background: #555;
+    color: white;
+}
+
+.hero-buttons a:hover {
+    transform: scale(1.08);
+    background: white;
+    color: #111;
+}
+
+/* Movie Sections */
+.movie-section {
+    padding: 35px 6%;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    font-size: 25px;
+}
+
+.section-heading a {
+    color: #e50914;
+    text-decoration: none;
+}
+
+/* Movie Grid */
+.movie-container {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+}
+
+/* Movie Card */
+.movie-card {
+    position: relative;
+    height: 290px;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    background: #252525;
+    transition: 0.4s;
+}
+
+.movie-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.5s;
+}
+
+.movie-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(229,9,20,0.3);
+}
+
+.movie-card:hover img {
+    transform: scale(1.12);
+}
+
+/* Movie Overlay */
+.movie-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px 12px;
+    background: linear-gradient(transparent, rgba(0,0,0,0.95));
+    opacity: 0;
+    transition: 0.4s;
+}
+
+.movie-card:hover .movie-overlay {
+    opacity: 1;
+}
+
+.movie-overlay h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.movie-overlay p {
+    color: #ddd;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.movie-overlay a {
+    display: inline-block;
+    background: #e50914;
+    color: white;
+    text-decoration: none;
+    padding: 8px 13px;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+/* Movie Badge */
+.movie-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: #e50914;
+    color: white;
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* Categories */
+.category-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.category {
+    padding: 35px 15px;
+    text-align: center;
+    background: linear-gradient(135deg, #e50914, #700000);
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.category:nth-child(2) {
+    background: linear-gradient(135deg, #1769aa, #102a43);
+}
+
+.category:nth-child(3) {
+    background: linear-gradient(135deg, #7b2cbf, #3c096c);
+}
+
+.category:nth-child(4) {
+    background: linear-gradient(135deg, #e07a00, #8b3500);
+}
+
+.category:hover {
+    transform: scale(1.05);
+}
+
+.category h3 {
+    font-size: 21px;
+}
+
+/* Footer */
+footer {
+    background: #181818;
+    padding: 35px 6%;
+    text-align: center;
+    margin-top: 30px;
+}
+
+footer h2 {
+    color: #e50914;
+    margin-bottom: 15px;
+}
+
+footer p {
+    color: #aaa;
+    margin: 10px;
+}
+
+/* Tablet Responsive */
+@media(max-width: 1000px) {
+    .movie-container {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Mobile Responsive */
+@media(max-width: 650px) {
+    .navbar {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .navbar ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero {
+        height: 420px;
+        padding: 25px;
+    }
+
+    .hero-content h1 {
+        font-size: 34px;
+    }
+
+    .movie-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .movie-card {
+        height: 250px;
+    }
+
+    .category-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 400px) {
+    .movie-container {
+        grid-template-columns: 1fr;
+    }
+
+    .movie-card {
+        height: 320px;
+    }
+
+    .category-container {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navigation Bar -->
+<nav class="navbar">
+
+    <div class="logo">MOVIEFLIX</div>
+
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#trending">Trending</a></li>
+        <li><a href="#movies">Movies</a></li>
+        <li><a href="#categories">Categories</a></li>
+    </ul>
+
+    <input type="text" class="search" placeholder="Search movies...">
+
+</nav>
+
+<!-- Featured Movie Banner -->
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="tag">★ FEATURED MOVIE</div>
+
+        <h1>The Ultimate Adventure</h1>
+
+        <p>
+            Experience an unforgettable journey full of action,
+            adventure and excitement. Discover a world beyond
+            imagination with our featured movie.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#movies" class="play-btn">▶ Watch Now</a>
+            <a href="#trending" class="info-btn">More Info</a>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Trending Movies -->
+<section class="movie-section" id="trending">
+
+    <div class="section-heading">
+        <h2>🔥 Trending Movies</h2>
+        <a href="#movies">View All →</a>
+    </div>
+
+    <div class="movie-container">
+
+        <div class="movie-card">
+            <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=500" alt="Movie poster">
+            <span class="movie-badge">TRENDING</span>
+            <div class="movie-overlay">
+                <h3>Dark Mystery</h3>
+                <p>⭐ 8.5 | Action | 2026</p>
+                <a href="#home">▶ Watch</a>
+            </div>
+        </div>
+
+        <div class="movie-card">
+            <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=500" alt="Movie poster">
+            <div class="movie-overlay">
+                <h3>Lost World</h3>
+                <p>⭐ 8.2 | Adventure | 2026</p>
+                <a href="#home">▶ Watch</a>
+            </div>
+        </div>
+
+        <div class="movie-card">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=500" alt="Movie poster">
+            <div class="movie-overlay">
+                <h3>Beyond Nature</h3>
+                <p>⭐ 9.0 | Drama | 2026</p>
+                <a href="#home">▶ Watch</a>
+            </div>
+        </div>
+
+        <div class="movie-card">
+            <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=500" alt="Movie poster">
+            <div class="movie-overlay">
+                <h3>Movie Night</h3>
+                <p>⭐ 8.4 | Thriller | 2026</p>
+                <a href="#home">▶ Watch</a>
+            </div>
+        </div>
+
+        <div class="movie-card">
+            <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=500" alt="Movie poster">
+            <div class="movie-overlay">
+                <h3>Night Sky</h3>
+                <p>⭐ 8.7 | Sci-Fi | 2026</p>
+                <a href="#home">▶ Watch</a>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Popular Movies -->
+<section class="movie-section" id="movies">
+
+    <div class="section-heading">
+        <h2>🎬 Popular Movies</h2>
+        <a href="#categories">Explore More →</a>
+    </div>
+
+    <div class="movie-container">
+
+        <div class="movie-card">
+            <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=500" alt="Adventure movie">
+            <div class="movie-overlay">
+                <h3>Adventure Land</h3>
+                <p>⭐ 8.6 | Adventure</p>
+                <a href="#home">▶ Watch</a>
+            </div>
+        </div>
+
+        <div class="movie-card">
+            <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=500" alt="Cinema">
+            <div class="movie-overlay">
+                <h3>Final Mission</h3>
+                <p>⭐ 8.9 | Action</p>
+                <a href="#home">▶ Watch</a>
+            </div>
+        </div>
+
+        <div class="movie-card">
+            <img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?w=500" alt="Nature movie">
+            <div class="movie-overlay">
+                <h3>Wild Journey</h3>
+                <p>⭐ 8.1 | Drama</p>
+                <a href="#home">▶ Watch</a>
+            </div>
+        </div>
+
+        <div class="movie-card">
+            <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=500" alt="Cinema movie">
+            <div class="movie-overlay">
+                <h3>Secret Story</h3>
+                <p>⭐ 8.3 | Mystery</p>
+                <a href="#home">▶ Watch</a>
+            </div>
+        </div>
+
+        <div class="movie-card">
+            <img src="https://images.unsplash.com/photo-1500462918059-b1a0cb512f1d?w=500" alt="Movie scene">
+            <div class="movie-overlay">
+                <h3>Space World</h3>
+                <p>⭐ 9.1 | Sci-Fi</p>
+                <a href="#home">▶ Watch</a>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Movie Categories -->
+<section class="movie-section" id="categories">
+
+    <div class="section-heading">
+        <h2>Browse Categories</h2>
+    </div>
+
+    <div class="category-container">
+
+        <div class="category">
+            <h3>⚔ Action</h3>
+        </div>
+
+        <div class="category">
+            <h3>😂 Comedy</h3>
+        </div>
+
+        <div class="category">
+            <h3>👻 Horror</h3>
+        </div>
+
+        <div class="category">
+            <h3>🚀 Sci-Fi</h3>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Footer -->
+<footer>
+
+    <h2>MOVIEFLIX</h2>
+
+    <p>Your Favourite Movies, All in One Place.</p>
+
+    <p>Home | Trending | Movies | Categories</p>
+
+    <p>© 2026 MovieFlix. All Rights Reserved.</p>
+
+</footer>
+
+</body>
+</html>
