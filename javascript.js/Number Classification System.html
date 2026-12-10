@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Number Classification System</title>
+</head>
+<body>
+
+    <h2>Number Classification System</h2>
+
+    <label>Enter a Number:</label>
+    <input type="number" id="num" placeholder="Enter number">
+
+    <button onclick="checkNumber()">Check Number</button>
+
+    <h3>Result:</h3>
+    <p id="result"></p>
+
+    <script>
+
+        function checkNumber() {
+
+            let num = Number(document.getElementById("num").value);
+
+            let result = "";
+
+            if (document.getElementById("num").value === "") {
+                document.getElementById("result").innerHTML =
+                    "Please enter a number!";
+                return;
+            }
+
+            
+
+            if (num > 0) {
+                result += "Number is Positive<br>";
+            }
+            else if (num < 0) {
+                result += "Number is Negative<br>";
+            }
+            else {
+                result += "Number is Zero<br>";
+            }
+
+            
+
+            if (num !== 0) {
+                if (num % 2 === 0) {
+                    result += "Number is Even<br>";
+                }
+                else {
+                    result += "Number is Odd<br>";
+                }
+            }
+
+            
+
+            if (num % 3 === 0 && num % 5 === 0) {
+                result += "Number is Divisible by both 3 and 5<br>";
+            }
+            else {
+                result += "Number is not Divisible by both 3 and 5<br>";
+            }
+
+        
+
+            let absNum = Math.floor(Math.abs(num));
+
+            if (absNum >= 10 && absNum <= 99) {
+                result += "Number is Two-Digit<br>";
+            }
+            else if (absNum >= 100 && absNum <= 999) {
+                result += "Number is Three-Digit<br>";
+            }
+            else {
+                result += "Number is Other Number<br>";
+            }
+
+           
+
+            document.getElementById("result").innerHTML = result;
+
+        }
+
+    </script>
+
+</body>
+</html>

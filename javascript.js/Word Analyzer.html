@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Word Analyzer</title>
+</head>
+<body>
+
+    <h2>Word Analyzer</h2>
+
+    <label>Enter a Sentence:</label>
+    <input type="text" id="sentence" placeholder="Enter a sentence">
+
+    <button onclick="analyzeWord()">Analyze</button>
+
+    <h3>Analysis Result:</h3>
+
+    <p id="result"></p>
+
+    <script>
+
+        function analyzeWord() {
+
+            let sentence = document.getElementById("sentence").value;
+
+            let characters = 0;
+            let vowels = 0;
+            let consonants = 0;
+            let spaces = 0;
+            let reverse = "";
+            let longestWord = "";
+
+            if (sentence === "") {
+                alert("Please enter a sentence!");
+                return;
+            }
+
+
+            for (let i = 0; i < sentence.length; i++) {
+
+                if (sentence[i] !== " ") {
+                    characters++;
+                }
+
+            }
+
+
+            for (let i = 0; i < sentence.length; i++) {
+
+                let ch = sentence[i].toLowerCase();
+
+                if (ch === "a" || ch === "e" || ch === "i" ||
+                    ch === "o" || ch === "u") {
+
+                    vowels++;
+
+                }
+
+                else if (ch >= "a" && ch <= "z") {
+
+                    consonants++;
+
+                }
+
+            }
+
+           
+
+            for (let i = 0; i < sentence.length; i++) {
+
+                if (sentence[i] === " ") {
+                    spaces++;
+                }
+
+            }
+
+
+            for (let i = sentence.length - 1; i >= 0; i--) {
+
+                reverse += sentence[i];
+
+            }
+
+            
+
+            let words = sentence.split(" ");
+
+            for (let i = 0; i < words.length; i++) {
+
+                if (words[i].length > longestWord.length) {
+
+                    longestWord = words[i];
+
+                }
+
+            }
+
+          
+
+            document.getElementById("result").innerHTML =
+
+                "Total Characters (excluding spaces): " + characters + "<br>" +
+
+                "Total Vowels: " + vowels + "<br>" +
+
+                "Total Consonants: " + consonants + "<br>" +
+
+                "Total Spaces: " + spaces + "<br>" +
+
+                "Reverse Sentence: " + reverse + "<br>" +
+
+                "Longest Word: " + longestWord;
+
+        }
+
+    </script>
+
+</body>
+</html>

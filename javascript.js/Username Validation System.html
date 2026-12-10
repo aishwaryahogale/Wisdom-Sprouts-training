@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Username Validation System</title>
+</head>
+<body>
+
+    <h2>Username Validation System</h2>
+
+    <label>Enter Username:</label>
+    <input type="text" id="username" placeholder="Enter username">
+
+    <button onclick="validateUsername()">Validate Username</button>
+
+    <h3>Result:</h3>
+    <p id="result"></p>
+
+    <script>
+
+        function validateUsername() {
+
+            let username = document.getElementById("username").value;
+
+            let errors = "";
+
+          
+
+            if (username.length < 5) {
+                errors += "Username must contain at least 5 characters.<br>";
+            }
+
+            
+
+            if (username.includes(" ")) {
+                errors += "Username must not contain spaces.<br>";
+            }
+
+            // 3. Check first character is alphabet
+
+            let firstChar = username[0];
+
+            if (!((firstChar >= 'A' && firstChar <= 'Z') ||
+                  (firstChar >= 'a' && firstChar <= 'z'))) {
+
+                errors += "Username must start with an alphabet.<br>";
+
+            }
+
+      
+
+            let hasNumber = false;
+
+            for (let i = 0; i < username.length; i++) {
+
+                if (username[i] >= '0' && username[i] <= '9') {
+
+                    hasNumber = true;
+                    break;
+
+                }
+
+            }
+
+            if (hasNumber === false) {
+                errors += "Username must contain at least one number.<br>";
+            }
+
+            
+
+            let lastChar = username[username.length - 1];
+
+            if (lastChar >= '0' && lastChar <= '9') {
+                errors += "Username must not end with a number.<br>";
+            }
+
+           
+
+            if (errors === "") {
+
+                document.getElementById("result").innerHTML =
+                    "<b style='color:green'>Valid Username!</b>";
+
+            }
+            else {
+
+                document.getElementById("result").innerHTML =
+                    "<b style='color:red'>Invalid Username!</b><br>" + errors;
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Digital ATM System</title>
+</head>
+<body>
+
+    <h2>Digital ATM Withdrawal System</h2>
+
+    <button onclick="atmSystem()">Start ATM</button>
+
+    <p id="result"></p>
+
+    <script>
+
+        function atmSystem() {
+
+            let balance = 10000;
+            let choice;
+            let amount;
+            let result = "";
+
+            do {
+
+                choice = prompt(
+                    "Welcome to Digital ATM\n" +
+                    "1. Check Balance\n" +
+                    "2. Deposit Money\n" +
+                    "3. Withdraw Money\n" +
+                    "4. Exit\n" +
+                    "Enter your choice:"
+                );
+
+                switch (choice) {
+
+                   
+
+                    case "1":
+
+                        result += "Your Current Balance: ₹" + balance + "<br>";
+                        alert("Your Current Balance: ₹" + balance);
+
+                        break;
+
+
+                    
+
+                    case "2":
+
+                        amount = Number(prompt("Enter deposit amount:"));
+
+                        if (amount > 0) {
+
+                            balance = balance + amount;
+
+                            result += "₹" + amount + " Deposited Successfully!<br>";
+                            alert("Money Deposited Successfully!");
+
+                        }
+                        else {
+
+                            alert("Invalid Deposit Amount!");
+
+                        }
+
+                        break;
+
+
+                    
+
+                    case "3":
+
+                        amount = Number(prompt("Enter withdrawal amount:"));
+
+                        if (amount <= 0) {
+
+                            alert("Please enter a valid amount!");
+
+                        }
+
+                        else if (amount > balance) {
+
+                            alert("Insufficient Balance!");
+
+                        }
+
+                        else if (amount % 100 !== 0) {
+
+                            alert("Withdrawal amount must be a multiple of 100!");
+
+                        }
+
+                        else {
+
+                            balance = balance - amount;
+
+                            result += "₹" + amount + " Withdrawn Successfully!<br>";
+                            alert("Please Collect Your Cash!");
+
+                        }
+
+                        break;
+
+
+                 
+
+                    case "4":
+
+                        alert("Thank You for Using ATM!");
+                        result += "Thank You for Using ATM!<br>";
+
+                        break;
+
+
+                    
+
+                    default:
+
+                        alert("Invalid Choice! Please Try Again.");
+
+                }
+
+            } while (choice !== "4");
+
+            result += "<br><b>Final Balance: ₹" + balance + "</b>";
+
+            document.getElementById("result").innerHTML = result;
+
+        }
+
+    </script>
+
+</body>
+</html>

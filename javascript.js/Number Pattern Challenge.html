@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Number Pattern Challenge</title>
+</head>
+<body>
+
+    <h2>Number Pattern Challenge</h2>
+
+    <label>Enter a Number:</label>
+    <input type="number" id="num" placeholder="Enter number">
+
+    <button onclick="printPattern()">Print Pattern</button>
+
+    <h3>Increasing Pattern:</h3>
+    <pre id="pattern1"></pre>
+
+    <h3>Reverse Pattern:</h3>
+    <pre id="pattern2"></pre>
+
+
+    <script>
+
+        function printPattern() {
+
+            let n = Number(document.getElementById("num").value);
+
+            let pattern1 = "";
+            let pattern2 = "";
+
+            if (n <= 0 || !Number.isInteger(n)) {
+                alert("Please enter a positive whole number!");
+                return;
+            }
+
+         
+
+            for (let i = 1; i <= n; i++) {
+
+                for (let j = 1; j <= i; j++) {
+
+                    pattern1 += j;
+
+                }
+
+                pattern1 += "\n";
+
+            }
+
+
+
+            for (let i = n; i >= 1; i--) {
+
+                for (let j = 1; j <= i; j++) {
+
+                    pattern2 += j;
+
+                }
+
+                pattern2 += "\n";
+
+            }
+
+
+            
+
+            document.getElementById("pattern1").innerHTML = pattern1;
+
+            document.getElementById("pattern2").innerHTML = pattern2;
+
+        }
+
+    </script>
+
+</body>
+</html>

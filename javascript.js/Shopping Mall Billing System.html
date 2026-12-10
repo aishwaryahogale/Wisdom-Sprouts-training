@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shopping Mall Billing System</title>
+</head>
+<body>
+
+    <h2>Shopping Mall Billing System</h2>
+
+    <button onclick="generateBill()">Generate Bill</button>
+
+    <h3>Bill Summary:</h3>
+
+    <pre id="result"></pre>
+
+    <script>
+
+        function generateBill() {
+
+            let customerName = prompt("Enter Customer Name:");
+
+            let n = Number(prompt("Enter Number of Products:"));
+
+            let totalAmount = 0;
+            let totalQuantity = 0;
+
+            let productDetails = "";
+
+
+            for (let i = 1; i <= n; i++) {
+
+                let productName = prompt("Enter Product Name " + i);
+
+                let price = Number(prompt("Enter Product Price:"));
+
+                let quantity = Number(prompt("Enter Quantity:"));
+
+                let amount = price * quantity;
+
+                totalAmount = totalAmount + amount;
+
+                totalQuantity = totalQuantity + quantity;
+
+                productDetails += productName + " - ₹" + price +
+                    " x " + quantity + " = ₹" + amount + "\n";
+
+            }
+
+          
+
+            let discount = 0;
+
+            if (totalAmount < 1000) {
+
+                discount = 0;
+
+            }
+
+            else if (totalAmount < 5000) {
+
+                discount = totalAmount * 0.05;
+
+            }
+
+            else if (totalAmount < 10000) {
+
+                discount = totalAmount * 0.10;
+
+            }
+
+            else {
+
+                discount = totalAmount * 0.15;
+
+            }
+
+            
+
+            let additionalDiscount = 0;
+
+            if (totalQuantity > 5) {
+
+                additionalDiscount = 100;
+
+            }
+
+        
+
+            let finalAmount = totalAmount - discount - additionalDiscount;
+
+          
+
+            let category = "";
+
+            if (finalAmount > 10000) {
+
+                category = "Premium Customer";
+
+            }
+
+            else {
+
+                category = "Regular Customer";
+
+            }
+
+            let output = "";
+
+            output += "Customer Name: " + customerName + "\n\n";
+
+            output += "Product Details:\n";
+            output += productDetails + "\n";
+
+            output += "Total Products: " + n + "\n";
+
+            output += "Total Quantity: " + totalQuantity + "\n";
+
+            output += "Total Amount: ₹" + totalAmount + "\n";
+
+            output += "Discount: ₹" + discount + "\n";
+
+            output += "Additional Discount: ₹" + additionalDiscount + "\n";
+
+            output += "Final Amount: ₹" + finalAmount + "\n\n";
+
+            output += "Customer Category: " + category;
+
+            document.getElementById("result").textContent = output;
+
+        }
+
+    </script>
+
+</body>
+</html>
