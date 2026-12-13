@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sort Names Alphabetically</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: white;
+            padding: 30px;
+        }
+
+        .container {
+            background-color: #f8f8f8;
+            padding: 20px;
+            margin: 30px auto;
+            width: 85%;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        h2 {
+            margin-bottom: 35px;
+        }
+
+        input {
+            padding: 8px;
+            width: 195px;
+            font-size: 15px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background-color: #087df5;
+            color: white;
+            border: none;
+            padding: 9px 16px;
+            margin-left: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        #nameList {
+            background-color: white;
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 5px;
+            font-size: 20px;
+        }
+
+        .name-item {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .name-item:nth-child(even) {
+            background-color: #f1f1f1;
+        }
+
+        .name-item:hover {
+            background-color: #dcecff;
+        }
+
+        #message {
+            color: red;
+            margin-top: 10px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>5. Sort Names Alphabetically</h2>
+
+        <input
+            type="text"
+            id="nameInput"
+            placeholder="Enter a name"
+        >
+
+        <button onclick="addName()">Add Name</button>
+
+        <button onclick="sortNames()">Sort</button>
+
+        <button onclick="resetNames()">Reset</button>
+
+        <div id="message"></div>
+
+        <div id="nameList"></div>
+
+    </div>
+
+
+    <script>
+
+        // Array to store names
+        let names = [
+            "Gaurav",
+            "Kajal",
+            "Maithili",
+            "Anushka",
+            "Vishwas"
+        ];
+
+
+        // Add Name Function
+        function addName() {
+
+            let input = document.getElementById("nameInput");
+
+            let name = input.value.trim();
+
+            if (name === "") {
+
+                document.getElementById("message").innerHTML =
+                    "Please enter a name.";
+
+                return;
+            }
+
+            // Add name to array
+            names.push(name);
+
+            input.value = "";
+
+            document.getElementById("message").innerHTML = "";
+
+            displayNames();
+
+        }
+
+
+        // Sort Names Function
+        function sortNames() {
+
+            names.sort(function(a, b) {
+
+                return a.localeCompare(b);
+
+            });
+
+            displayNames();
+
+        }
+
+
+        // Display Names Function
+        function displayNames() {
+
+            let output = document.getElementById("nameList");
+
+            output.innerHTML = "";
+
+            names.forEach(function(name) {
+
+                let div = document.createElement("div");
+
+                div.className = "name-item";
+
+                div.textContent = name;
+
+                output.appendChild(div);
+
+            });
+
+        }
+
+
+        // Reset Function
+        function resetNames() {
+
+            names = [];
+
+            document.getElementById("nameInput").value = "";
+
+            document.getElementById("message").innerHTML = "";
+
+            displayNames();
+
+        }
+
+
+        // Display initial names
+        displayNames();
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>To-Do List Manager</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: white;
+            padding: 30px;
+        }
+
+        .container {
+            background-color: #f8f8f8;
+            padding: 20px;
+            margin: 30px auto;
+            width: 80%;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        h2 {
+            margin-bottom: 35px;
+        }
+
+        input {
+            padding: 5px;
+            width: 190px;
+        }
+
+        button {
+            background-color: #087df5;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            margin-left: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        ul {
+            padding: 0;
+            list-style: none;
+        }
+
+        li {
+            margin-top: 15px;
+            font-size: 18px;
+        }
+
+        .delete-btn {
+            background-color: #087df5;
+        }
+
+        .delete-btn:hover {
+            background-color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>1. To-Do List Manager</h2>
+
+        <input type="text" id="taskInput"
+            placeholder="Enter a task">
+
+        <button onclick="addTask()">Add Task</button>
+
+        <button onclick="clearAll()">Clear All</button>
+
+        <ul id="taskList"></ul>
+
+    </div>
+
+    <script>
+
+        
+        let tasks = [];
+
+        
+        function addTask() {
+
+            let input = document.getElementById("taskInput");
+
+            let task = input.value.trim();
+
+            if (task === "") {
+                alert("Please enter a task!");
+                return;
+            }
+
+            tasks.push(task);
+
+            input.value = "";
+
+            displayTasks();
+        }
+
+        // Display Tasks Function
+        function displayTasks() {
+
+            let list = document.getElementById("taskList");
+
+            list.innerHTML = "";
+
+            tasks.forEach(function(task, index) {
+
+                let li = document.createElement("li");
+
+                li.textContent = task;
+
+                let deleteBtn = document.createElement("button");
+
+                deleteBtn.textContent = "Delete";
+
+                deleteBtn.className = "delete-btn";
+
+                deleteBtn.onclick = function() {
+                    deleteTask(index);
+                };
+
+                li.appendChild(deleteBtn);
+
+                list.appendChild(li);
+
+            });
+        }
+
+        // Delete Task Function
+        function deleteTask(index) {
+
+            tasks.splice(index, 1);
+
+            displayTasks();
+        }
+
+        
+        function clearAll() {
+
+            tasks = [];
+
+            displayTasks();
+        }
+
+    </script>
+
+</body>
+</html>
